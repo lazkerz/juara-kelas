@@ -19,9 +19,9 @@ Semua data di repo ini dummy. Aset merek klien sudah diganti dengan placeholder.
 
 Sisi siswa (HP 390px):
 
-| Beranda | Pilih mapel | Ujian | Jawab | Selesai | Hasil & evaluasi |
-|---|---|---|---|---|---|
-| ![](docs/screenshots/siswa-01-beranda.png) | ![](docs/screenshots/siswa-02-pilih-mapel.png) | ![](docs/screenshots/siswa-03-ujian.png) | ![](docs/screenshots/siswa-04-ujian-jawab.png) | ![](docs/screenshots/siswa-05-selesai.png) | ![](docs/screenshots/siswa-06-hasil-evaluasi.png) |
+| Beranda | Beranda (tengah) | Beranda (bawah) | Pilih mapel | Ujian | Jawab | Selesai | Hasil & evaluasi |
+|---|---|---|---|---|---|---|---|
+| ![](docs/screenshots/siswa-01-beranda.png) | ![](docs/screenshots/siswa-01b-beranda-tengah.png) | ![](docs/screenshots/siswa-01c-beranda-bawah.png) | ![](docs/screenshots/siswa-02-pilih-mapel.png) | ![](docs/screenshots/siswa-03-ujian.png) | ![](docs/screenshots/siswa-04-ujian-jawab.png) | ![](docs/screenshots/siswa-05-selesai.png) | ![](docs/screenshots/siswa-06-hasil-evaluasi.png) |
 
 Sisi admin:
 
