@@ -1,6 +1,6 @@
 # Juara Kelas
 
-Platform kompetisi dan kuis sekolah: admin menyusun kompetisi, bank soal, dan skor; siswa mengerjakan kuis, mengumpulkan emblem, dan melihat peringkat. Dirancang untuk sekitar 1.000 akun siswa dengan kompetisi bergelombang.
+Platform kompetisi dan kuis sekolah: admin menyusun kompetisi, bank soal, dan skor; siswa mengerjakan kuis, mengumpulkan emblem, dan melihat peringkat. Dirancang untuk sekitar 15.000 akun siswa dengan kompetisi bergelombang.
 
 Semua data di repo ini dummy. Aset merek klien sudah diganti dengan placeholder.
 
