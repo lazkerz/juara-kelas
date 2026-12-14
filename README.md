@@ -16,11 +16,18 @@ Semua data di repo ini dummy. Aset merek klien sudah diganti dengan placeholder.
 - Satu akun satu sesi, verifikasi WhatsApp (OTP) dengan batas harian
 
 ## Tampilan
-| HP (390px) | Desktop |
-|---|---|
-| ![](docs/screenshots/hp-01-login-siswa.png) | ![](docs/screenshots/desktop-01-login-siswa.png) |
-| ![](docs/screenshots/hp-02-admin-dashboard.png) | ![](docs/screenshots/desktop-02-admin-dashboard.png) |
-| ![](docs/screenshots/hp-03-admin-soal.png) | ![](docs/screenshots/desktop-03-admin-soal.png) |
+
+Sisi siswa (HP 390px):
+
+| Beranda | Pilih mapel | Ujian | Jawab | Selesai | Hasil & evaluasi |
+|---|---|---|---|---|---|
+| ![](docs/screenshots/siswa-01-beranda.png) | ![](docs/screenshots/siswa-02-pilih-mapel.png) | ![](docs/screenshots/siswa-03-ujian.png) | ![](docs/screenshots/siswa-04-ujian-jawab.png) | ![](docs/screenshots/siswa-05-selesai.png) | ![](docs/screenshots/siswa-06-hasil-evaluasi.png) |
+
+Sisi admin:
+
+| Masuk siswa | Dashboard | Soal |
+|---|---|---|
+| ![](docs/screenshots/desktop-01-login-siswa.png) | ![](docs/screenshots/desktop-02-admin-dashboard.png) | ![](docs/screenshots/desktop-03-admin-soal.png) |
 
 ## Menjalankan lokal
 Lihat `frontend/README.md`. Backend: `cd backend && go run ./cmd/server`; frontend: `cd frontend && npm ci && npm run dev`.
