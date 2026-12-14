@@ -1,0 +1,13 @@
+# Konteks build = akar repo; yang diperlukan hanya backend/, frontend/, dan deploy/.
+.git
+.claude
+.run
+docs
+scripts
+**/node_modules
+**/dist
+**/test-results
+frontend/e2e
+**/.env*
+**/*.exe
+**/*.log

@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Token desain bersama (admin + user). Penjelasan: docs/desain-ui.md. Ubah di sini saja, jangan hardcode warna di komponen. */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Judul besar halaman siswa saja (gaya "Indopendence", lihat docs/desain-ui.md). Admin tetap --font-sans. */
+  --font-display: "Unbounded Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #1d4ed8;
+  --color-brand-dark: #1e40af;
+  --color-brand-deep: #172554;
+  --color-brand-soft: #eff6ff;
+  --color-brand-mid: #93c5fd;
+  --color-canvas: #eef1f6;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-line: #cbd5e1;
+  --color-danger: #b91c1c;
+  --color-ok: #15803d;
+  /* Aksen flat (tanpa gradasi) untuk halaman siswa: jenjang, maskot Piko, lencana. Dipakai sedikit, bukan pengganti biru.
+     Nilai = palet resmi maskot Piko (assets/mascot-piko.webp), bukan ditebak. */
+  --color-gold: #ffc94d;
+  --color-coral: #ff7a5a;
+  --color-teal: #4cc6b7;
+  --color-cream: #fff7e1;
+  /* Palet referensi 2026-11-23 (nurul), khusus siswa; teal-deep = teal referensi #00917A digelapkan agar teks putih lolos AA (>=4.5:1). */
+  --color-lavender: #a293ff;
+  --color-pink: #ffbbf4;
+  --color-malibu: #7dcaf6;
+  --color-smoky: #100f06;
+  --color-fantasy: #f5f4ed;
+  --color-teal-deep: #007a67;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 12px rgb(15 23 42 / 0.05);
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 1rem;
+  }
+}
+
+/* Animasi: hanya transform + opacity (jalan di GPU), singkat. Dimatikan bila perangkat meminta gerakan dikurangi. */
+.page-enter-active,
+.page-leave-active,
+.toast-enter-active,
+.toast-leave-active {
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-leave-to {
+  opacity: 0;
+}
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.pop[open] {
+  animation: pop 0.15s ease;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

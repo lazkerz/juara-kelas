@@ -1,0 +1,6 @@
+* text=auto
+*.sh text eol=lf
+deploy/** text eol=lf
+
+# gambar maintenance: biner, jangan diubah akhir barisnya (deploy/** memaksa teks)
+deploy/maintenance/aset/** binary

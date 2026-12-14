@@ -1,0 +1,26 @@
+# Juara Kelas
+
+Platform kompetisi dan kuis sekolah: admin menyusun kompetisi, bank soal, dan skor; siswa mengerjakan kuis, mengumpulkan emblem, dan melihat peringkat. Dirancang untuk sekitar 1.000 akun siswa dengan kompetisi bergelombang.
+
+Semua data di repo ini dummy. Aset merek klien sudah diganti dengan placeholder.
+
+## Stack
+- Frontend: Vue 3, TypeScript, Tailwind (mobile-first)
+- Backend: Go, modular monolith (`auth`, `school`, `competition`, `reward`), migrasi SQL dengan goose
+- PostgreSQL, Redis, Nginx, Docker Compose (deploy)
+
+## Yang menarik
+- Submit jawaban, skor, dan reward bersifat idempotent
+- Skor bertingkat (kesulitan, kecepatan, bonus) yang bisa diatur admin
+- Peran admin berjenjang (pusat, branch, cluster, guru) dengan cakupan wilayah
+- Satu akun satu sesi, verifikasi WhatsApp (OTP) dengan batas harian
+
+## Tampilan
+| HP (390px) | Desktop |
+|---|---|
+| ![](docs/screenshots/hp-01-login-siswa.png) | ![](docs/screenshots/desktop-01-login-siswa.png) |
+| ![](docs/screenshots/hp-02-admin-dashboard.png) | ![](docs/screenshots/desktop-02-admin-dashboard.png) |
+| ![](docs/screenshots/hp-03-admin-soal.png) | ![](docs/screenshots/desktop-03-admin-soal.png) |
+
+## Menjalankan lokal
+Lihat `frontend/README.md`. Backend: `cd backend && go run ./cmd/server`; frontend: `cd frontend && npm ci && npm run dev`.

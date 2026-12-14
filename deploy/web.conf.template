@@ -1,0 +1,65 @@
+# Nginx di dalam tiap stack. ${WEB_PROXY_IP} diisi saat container start (envsubst); variabel $... lain milik Nginx.
+map $uri $cache_control {
+    default      "no-cache";
+    ~^/assets/   "public, max-age=31536000, immutable";
+}
+
+# keepalive ke API: tanpa ini tiap permintaan membuka koneksi baru dan port sementara web->api habis saat banyak siswa mulai serentak
+# (uji S2b 2026-12-02: "connect() ... failed (99: Address not available)", 0 dari 5.000 selesai).
+upstream api_backend {
+    server api:8080;
+    keepalive 256;
+}
+
+server {
+    listen 80;
+    server_tokens off;
+    root /usr/share/nginx/html;
+    client_max_body_size 12m;  # unggah PDF soal sampai 10 MB + isian
+
+    # Alamat asli klien dikirim Nginx host, yang dari sini terlihat sebagai gateway jaringan Docker.
+    # WAJIB diverifikasi di server: IP di Log aktivitas harus IP publik penguji, bukan 172.30.x.x.
+    set_real_ip_from ${WEB_PROXY_IP};
+    real_ip_header X-Real-IP;
+
+    location /api/ {
+        proxy_pass http://api_backend;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";                  # wajib agar koneksi upstream dipakai ulang
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header CF-Connecting-IP "";           # kiriman klien dibuang (backend mendahulukan header ini)
+        proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;  # menentukan cookie Secure
+        proxy_read_timeout 120s;
+    }
+
+    # worker pdfjs (.mjs) tidak dikenal mime.types bawaan; tanpa tipe JavaScript browser menolak menjalankannya
+    location ~ ^/assets/.+\.mjs$ {
+        types { application/javascript mjs; }
+        add_header Cache-Control $cache_control;
+        try_files $uri =404;
+    }
+
+    location /assets/ {
+        add_header Cache-Control $cache_control;
+        try_files $uri =404;  # berkas lama yang sudah tidak ada jangan dijawab index.html
+    }
+
+    # Alamat milik aplikasi (/, /user, /admin) dijawab index.html. Alamat lain dijawab 404 dengan isi index.html yang sama,
+    # jadi halaman 404 aplikasi tetap tampil tetapi pemantau dan mesin pencari melihat status yang benar. Rute baru di luar /user dan /admin: tambahkan di sini.
+    location = / {
+        add_header Cache-Control $cache_control;
+        try_files /index.html =404;
+    }
+
+    location ~ ^/(user|admin)(/|$) {
+        add_header Cache-Control $cache_control;
+        try_files /index.html =404;
+    }
+
+    location / {
+        add_header Cache-Control $cache_control always;
+        try_files $uri =404;
+        error_page 404 =404 /index.html;
+    }
+}

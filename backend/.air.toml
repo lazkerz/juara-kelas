@@ -1,0 +1,9 @@
+# Live reload backend (dev lokal). Dijalankan scripts/on.sh dari folder backend/; hasil build di ../.run (di-ignore git).
+root = "."
+tmp_dir = "../.run"
+
+[build]
+cmd = "go build -o ../.run/server.exe ./cmd/server"
+entrypoint = ["../.run/server.exe"]
+include_ext = ["go"]
+delay = 500

@@ -1,0 +1,30 @@
+# Claude Code (lokal per laptop)
+.claude/settings.local.json
+
+# Rahasia
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependensi & build
+node_modules/
+frontend/dist/
+backend/bin/
+*.exe
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Build/deps
+node_modules/
+dist/
+.run/
+frontend/e2e/shots/
+frontend/test-results/
+frontend/playwright-report/
